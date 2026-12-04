@@ -1,5 +1,6 @@
 package com.v2ray.ang.ui.mobile.main.component
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -73,6 +74,9 @@ fun MainTopBar(
                 IconButton(onClick = { onSearchToggle(true) }) {
                     Icon(painterResource(R.drawable.ic_search_24dp), contentDescription = stringResource(R.string.acc_search))
                 }
+                QuickActionButton(MainMoreMenuAction.TestAllRealPing, R.drawable.ic_stopwatch_24dp, onMoreMenuAction)
+                QuickActionButton(MainMoreMenuAction.SortByTestResults, R.drawable.ic_sort_24dp, onMoreMenuAction)
+                QuickActionButton(MainMoreMenuAction.UpdateSubscriptions, R.drawable.ic_refresh_24dp, onMoreMenuAction)
             }
             Box(modifier = Modifier.wrapContentSize(Alignment.TopEnd)) {
                 IconButton(onClick = { showImportMenu = true }) {
@@ -116,4 +120,15 @@ fun MainTopBar(
             }
         }
     )
+}
+
+@Composable
+private fun QuickActionButton(
+    action: MainMoreMenuAction,
+    @DrawableRes iconRes: Int,
+    onAction: (MainMoreMenuAction) -> Unit,
+) {
+    IconButton(onClick = { onAction(action) }) {
+        Icon(painterResource(iconRes), contentDescription = stringResource(action.labelRes))
+    }
 }
