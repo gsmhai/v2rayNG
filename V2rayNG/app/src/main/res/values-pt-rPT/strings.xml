@@ -364,6 +364,7 @@
     <string name="sub_setting_enable">Ativar atualização</string>
     <string name="sub_auto_update">Ativar atualização automática</string>
     <string name="sub_allow_insecure_url">Permitir endereço HTTP inseguro</string>
+    <string name="sub_allow_insecure_https">Permitir HTTPS inseguro (ignorar verificação de certificado)</string>
     <string name="sub_setting_pre_profile">Proxy de entrada</string>
     <string name="sub_setting_next_profile">Proxy de saída</string>
     <string name="sub_setting_pre_profile_tip">Certifique-se de que as observações da configuração existem e são únicas</string>

@@ -12,6 +12,7 @@ data class SubscriptionItem(
     var nextProfile: String? = null,
     var filter: String? = null,
     var allowInsecureUrl: Boolean = false,
+    var allowInsecureHttps: Boolean = false,
     var userAgent: String? = null,
     var requestHeaders: String? = null,
     var usageInfo: SubscriptionUsageInfo? = null,

@@ -66,11 +66,11 @@ import com.v2ray.ang.ui.tv.compose.tvFormImeClearance
 import com.v2ray.ang.vm.SubscriptionEditError
 import com.v2ray.ang.vm.invalidSettings
 
-private enum class Control { Back, Save, Delete, Remarks, Url, UserAgent, Headers, Filter, Enable, AutoUpdate, Interval, Insecure, Entry, EntryClear, Exit, ExitClear }
+private enum class Control { Back, Save, Delete, Remarks, Url, UserAgent, Headers, Filter, Enable, AutoUpdate, Interval, Insecure, InsecureHttps, Entry, EntryClear, Exit, ExitClear }
 
 private val textFields = listOf(Control.Remarks, Control.Url, Control.UserAgent, Control.Headers, Control.Filter, Control.Interval)
 private val formOrder = listOf(Control.Remarks, Control.Url, Control.UserAgent, Control.Headers, Control.Filter, Control.Enable,
-    Control.AutoUpdate, Control.Interval, Control.Insecure, Control.Entry, Control.Exit)
+    Control.AutoUpdate, Control.Interval, Control.Insecure, Control.InsecureHttps, Control.Entry, Control.Exit)
 
 @Composable
 internal fun TvSubscriptionEditor(
@@ -141,6 +141,7 @@ internal fun TvSubscriptionEditor(
     var enabled by rememberSaveable { mutableStateOf(initial.enabled) }
     var autoUpdate by rememberSaveable { mutableStateOf(initial.autoUpdate) }
     var insecure by rememberSaveable { mutableStateOf(initial.allowInsecureUrl) }
+    var insecureHttps by rememberSaveable { mutableStateOf(initial.allowInsecureHttps) }
     var entry by rememberSaveable { mutableStateOf(initial.prevProfile.orEmpty()) }
     var exit by rememberSaveable { mutableStateOf(initial.nextProfile.orEmpty()) }
 
@@ -150,7 +151,7 @@ internal fun TvSubscriptionEditor(
             remarks = text(Control.Remarks), url = text(Control.Url), userAgent = text(Control.UserAgent),
             requestHeaders = text(Control.Headers), filter = text(Control.Filter), enabled = enabled,
             autoUpdate = autoUpdate, updateInterval = text(Control.Interval).toLongEx(),
-            allowInsecureUrl = insecure, prevProfile = entry, nextProfile = exit
+            allowInsecureUrl = insecure, allowInsecureHttps = insecureHttps, prevProfile = entry, nextProfile = exit
         )
         invalidField = if (item.remarks.isBlank()) Control.Remarks else when (item.invalidSettings()) {
             SubscriptionEditError.Url -> Control.Url
@@ -241,6 +242,7 @@ internal fun TvSubscriptionEditor(
             field(Control.Interval, R.string.title_pref_auto_update_interval,
                 R.string.toast_invalid_update_interval, KeyboardType.Number)
             switch(Control.Insecure, R.string.sub_allow_insecure_url, insecure) { insecure = it }
+            switch(Control.InsecureHttps, R.string.sub_allow_insecure_https, insecureHttps) { insecureHttps = it }
             profile(Control.Entry, Control.EntryClear, R.string.sub_setting_pre_profile, R.string.sub_setting_entry_proxy_tip, entry) { entry = "" }
             profile(Control.Exit, Control.ExitClear, R.string.sub_setting_next_profile, R.string.sub_setting_exit_proxy_tip, exit) { exit = "" }
         }

@@ -510,6 +510,7 @@ object AngConfigManager {
             LogUtil.i(AppConfig.TAG, url)
             val userAgent = it.subscription.userAgent
             val requestHeaders = it.subscription.requestHeaders
+            val allowInsecureHttps = it.subscription.allowInsecureHttps
             val proxyUsername = SettingsManager.getSocksUsername()
             val proxyPassword = SettingsManager.getSocksPassword()
 
@@ -534,7 +535,8 @@ object AngConfigManager {
                         timeout = 15000,
                         httpPort = httpPort,
                         proxyUsername = proxyUsername,
-                        proxyPassword = proxyPassword
+                        proxyPassword = proxyPassword,
+                        allowInsecureHttps = allowInsecureHttps
                     ),
                     captureUsageInfo
                 )
@@ -548,7 +550,8 @@ object AngConfigManager {
                         UrlContentRequest(
                             url = url,
                             userAgent = userAgent,
-                            requestHeaders = requestHeaders
+                            requestHeaders = requestHeaders,
+                            allowInsecureHttps = allowInsecureHttps
                         ),
                         captureUsageInfo
                     )

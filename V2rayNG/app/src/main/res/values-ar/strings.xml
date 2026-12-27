@@ -371,6 +371,7 @@
     <string name="sub_setting_enable">تفعيل التحديث</string>
     <string name="sub_auto_update">تفعيل التحديث التلقائي</string>
     <string name="sub_allow_insecure_url">السماح بعنوان HTTP غير آمن</string>
+    <string name="sub_allow_insecure_https">السماح بعنوان HTTPS غير آمن (تخطي التحقق من الشهادة)</string>
     <string name="sub_setting_pre_profile">وكيل الدخول</string>
     <string name="sub_setting_next_profile">وكيل الخروج</string>
     <string name="sub_setting_pre_profile_tip">يجب أن تكون ملاحظات التكوين موجودة وفريدة</string>

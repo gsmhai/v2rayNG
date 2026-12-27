@@ -371,6 +371,7 @@
     <string name="sub_setting_enable">Enable update</string>
     <string name="sub_auto_update">Enable automatic update</string>
     <string name="sub_allow_insecure_url">Allow insecure HTTP address</string>
+    <string name="sub_allow_insecure_https">Allow insecure HTTPS (skip certificate verification)</string>
     <string name="sub_setting_pre_profile">Entry proxy</string>
     <string name="sub_setting_next_profile">Exit proxy</string>
     <string name="sub_setting_pre_profile_tip">Make sure the config remarks exist and are unique</string>

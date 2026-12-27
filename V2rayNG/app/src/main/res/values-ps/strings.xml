@@ -312,6 +312,7 @@
     <string name="sub_setting_enable">تازه کول فعالول</string>
     <string name="sub_auto_update">اتوماتيک تازه کول فعالول</string>
     <string name="sub_allow_insecure_url">ناخوندي HTTP پتې ته اجازه ورکول</string>
+    <string name="sub_allow_insecure_https">ناخوندي HTTPS ته اجازه ورکول (د سند تصدیق پریښودل)</string>
     <string name="sub_setting_pre_profile">د ننوتو پراکسي</string>
     <string name="sub_setting_next_profile">د وتو پراکسي</string>
     <string name="sub_setting_pre_profile_tip">ډاډ ترلاسه کړئ چې د کانفیګ یادښت شتون لري او ځانګړی دی</string>
